@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian vs Foreign Air Guns</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+section{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+h2{
+    color:#333;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#222;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+.calculator{
+    text-align:center;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    width:200px;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+    background:#222;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Indian vs Foreign Air Guns</h1>
+    <p>Compare Features, Prices and Performance</p>
+</header>
+
+<section>
+    <h2>About</h2>
+    <p>
+        This website helps shooters compare Indian and Foreign air guns
+        based on quality, accuracy, service and price.
+    </p>
+</section>
+
+<section>
+    <h2>Comparison Table</h2>
+
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Indian Air Guns</th>
+            <th>Foreign Air Guns</th>
+        </tr>
+
+        <tr>
+            <td>Price</td>
+            <td>Usually Lower</td>
+            <td>Usually Higher</td>
+        </tr>
+
+        <tr>
+            <td>Spare Parts</td>
+            <td>Easier in India</td>
+            <td>May be harder to get</td>
+        </tr>
+
+        <tr>
+            <td>Accuracy</td>
+            <td>Good</td>
+            <td>Excellent (Premium Models)</td>
+        </tr>
+
+        <tr>
+            <td>Service</td>
+            <td>Easy</td>
+            <td>Depends on Importer</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Budget Calculator</h2>
+
+    <div class="calculator">
+        <input type="number" id="budget" placeholder="Your Budget (₹)">
+        <br>
+
+        <input type="number" id="price" placeholder="Air Gun Price (₹)">
+        <br>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div class="result" id="result"></div>
+    </div>
+</section>
+
+<section>
+    <h2>Recommended Budget Ranges</h2>
+
+    <ul>
+        <li>₹10,000 - ₹20,000 : Entry Level</li>
+        <li>₹20,000 - ₹40,000 : Intermediate</li>
+        <li>₹40,000 - ₹70,000 : Advanced</li>
+        <li>₹70,000+ : Premium</li>
+    </ul>
+</section>
+
+<footer>
+    Created by Romeo
+</footer>
+
+<script>
+function calculate(){
+
+    let budget =
+    Number(document.getElementById("budget").value);
+
+    let price =
+    Number(document.getElementById("price").value);
+
+    let result =
+    document.getElementById("result");
+
+    if(price === 0 || budget === 0){
+        result.innerHTML =
+        "Please enter both values.";
+        return;
+    }
+
+    if(budget >= price){
+        result.innerHTML =
+        "You can buy it! Money left: ₹" +
+        (budget - price);
+    }
+    else{
+        result.innerHTML =
+        "You need ₹" +
+        (price - budget) +
+        " more.";
+    }
+}
+</script>
+
+</body>
+</html>
